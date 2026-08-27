@@ -1,0 +1,233 @@
+Section B
+
+Task 1:
+Build a console program that accepts a student's percentage score and prints their letter
+grade along with a short motivational message.
+
+#include <stdio.h>
+
+int main()
+{
+    float per;
+    
+    printf("Enter student's percentage: ");
+    scanf("%.2f",&per);
+    
+    if(per>=90){
+        printf("A:Excellent!.\n");
+    }else if(per>=75){
+        printf("B:Good work!keep pushing.\n");
+    }else if(per>=60){
+        printf("C:Nice effort!.\n");
+    }else if(per>=45){
+        printf("D:Working hard!.\n");
+    }else{
+        printf("F:Keep learning.\n");
+    }
+
+    return 0;
+}
+
+Task 2:
+Build a program that records a student's daily study hours for 7 days, stores them in an array,and generates a performance summary
+
+#include <stdio.h>
+
+int main()
+{
+    float hours[7], total = 0, avg;
+    int max = 0;
+
+    // Input
+    for (int i = 0; i < 7; i++) {
+        printf("Enter hours for Day %d: ", i + 1);
+        scanf("%f", &hours[i]);
+
+        while (hours[i] < 0 || hours[i] > 24) {
+            printf("Error: Enter hours between 0 and 24: ");
+            scanf("%f", &hours[i]);
+        }
+    }
+
+    // Total
+    for (int i = 0; i < 7; i++) {
+        total = total + hours[i];
+    }
+
+    avg = total / 7;
+
+    // Find highest
+    for (int i = 1; i < 7; i++) {
+        if (hours[i] > hours[max]) {
+            max = i;
+        }
+    }
+
+    printf("Total: %.2f hours\n", total);
+    printf("Average: %.2f hours\n", avg);
+    printf("Highest: Day %d\n", max + 1);
+
+    // Print stars
+    for (int i = 0; i < 7; i++) {
+        printf("Day %d: ", i + 1);
+
+        for (int j = 0; j < (int)hours[i]; j++) {
+            printf("*");
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+
+Task 3:
+Build a C program using structures and functions to store, display, and identify the top
+performer among a group of students.
+
+
+#include <stdio.h>
+
+struct Student{
+        char name[50];
+        int rollno;
+        float marks;
+        char grade;
+};
+
+void assignGrade(struct Student *s){
+    if(s->marks >= 90){
+        s->grade = 'A';
+    }else if(s->marks >= 75){
+        s->grade = 'B';
+    }else if(s->marks >= 60){
+        s->grade = 'C';
+    }else if(s->marks >= 45){
+        s->grade = 'D';
+    }else{
+        s->grade = 'F';
+    } 
+
+}
+
+void printTopper(struct Student s[],int n){
+    int top=0;
+    
+    for(int i=0;i<n;i++){
+        if(s[i].marks>s[top].marks){
+            top=i;
+        }
+    }
+    
+    printf("Topper student name: %s\n",s[top].name);
+    printf("marks: %.2f",s[top].marks);
+}
+    
+int main()
+{
+    struct Student s[3];
+    
+    for(int i=0;i<3;i++){
+        printf("Enter details for student %d\n",i+1);
+        
+        printf("Enter name: ");
+        scanf("%s",s[i].name);
+        printf("Enter roll number: ");
+        scanf("%d",&s[i].rollno);
+        printf("Enter marks: ");
+        scanf("%f",&s[i].marks);
+        
+        assignGrade(&s[i]);
+    }
+    
+    printf("----------------------------------------\n");
+    printf("Name      Roll No      Marks      Grade\n");
+    printf("----------------------------------------\n");
+    
+    for(int i=0;i<3;i++){
+        printf("%s      %d          %.2f      %c\n",s[i].name,
+        s[i].rollno,s[i].marks,s[i].grade);
+    }
+    
+    printf("----------------------------------------\n");
+    
+    printTopper(s,3);
+
+    return 0;
+}
+
+Task 4:
+Build a menu-driven C program that lets a user log and view personal daily expenses, and
+saves all records to a text file on exit.
+
+
+#include <stdio.h>
+
+struct Expense{
+    char category[30];
+    float amount;
+    
+};
+
+int main()
+{
+    struct Expense expenses[10];
+    int choice;
+    int count=0;
+    float total;
+    
+    do{
+        printf("----------Menu--------\n");
+        printf("1. Add Expense\n");
+        printf("2. View All Expenses\n");
+        printf("3. Save & Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d",&choice);
+        
+        if(choice==1){
+            if(count<10){
+                printf("Enter category: ");
+                scanf("%s",expenses[count].category);
+                
+                printf("Enter amount: ");
+                scanf("%f",&expenses[count].amount);
+                count++;
+                printf("Expense added successfully!\n");
+            }
+            else{
+                printf("Expenses are not added!\n");
+            }
+        }
+        else if(choice==2){
+            total=0;
+            
+            printf("-----------------------\n");
+            printf("category      Amount\n");
+            printf("-----------------------\n");
+            
+            for(int i=0;i<count;i++){
+                printf("%s           %.2f\n",expenses[i].category,
+                expenses[i].amount);
+                total=total+expenses[i].amount;
+            }
+            printf("---------------------------\n");
+            printf("Total            %.2f\n",total);
+        }
+        else if(choice==3){
+            FILE *file;
+            
+            file=fopen("expenses.txt","w");
+            
+            for(int i=0;i<count;i++){
+                fprintf(file,"%s,%.2f\n",expenses[i].category,expenses[i].amount);
+            }
+            
+            fclose(file);
+        }
+        else{
+            printf("Invalid choice!");
+        }
+    }while(choice!=3);
+
+    return 0;
+}

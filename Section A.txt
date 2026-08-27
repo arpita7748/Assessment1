@@ -1,0 +1,66 @@
+SCENARIO - 2
+You are collaborating on a college project website with three teammates. Just before a client demo, one teammate pushed incomplete code directly to the main branch, breaking the layout for everyone else on the team.
+
+Question: Describe the Git workflow your team should adopt to prevent this from happening again. Name at least two Git commands your team should use as part of this workflow and explain the role of each command.
+
+Answer:
+The team should follow a branch-based Git workflow where no one directly pushes unfinished code to the main branch. Each teammate should create a separate branch, make and test their changes, and then create a Pull Request for review before merging.
+
+Git commands:
+
+git checkout -b feature-branch – Creates a new branch where a teammate can safely work on their feature without affecting main.
+git add . – Stages the completed changes before committing them.
+git commit -m "Add feature" – Saves the changes with a meaningful message.
+git push origin feature-branch – Uploads the branch to GitHub so other teammates can review it.
+
+The team should also protect the main branch and require Pull Request approval and testing before merging. This prevents incomplete code from breaking the main project before the client demo.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+SCENARIO - 5
+You are writing a C program to record daily rainfall data for a month (30 days). You
+need to store all 30 readings, calculate the monthly average, and then identify which
+specific days recorded rainfall above that average.
+
+Question: Explain why an array is the correct data structure for this task compared to using 30
+separate variables. Describe the two-step logic your program would follow: first to compute the
+average, then to identify the above-average days — and explain why both steps cannot be done
+in a single loop
+
+Answer:
+
+An array is better because all 30 rainfall values are of the same type. We can store them easily in one array like:
+
+float rainfall[30];
+
+Instead of creating 30 separate variables, we can use a loop to access all days.
+
+Two-step logic:
+Calculate average: Add all 30 rainfall values and divide the total by 30.
+Find above-average days: Compare each day's rainfall with the calculated average and print the days where rainfall is greater than the average.
+
+We need two loops because we cannot compare the rainfall with the average until the average has been calculated from all 30 values.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+SCENARIO - 6
+You are debugging a C program that uses a pointer to traverse a string entered by the
+user. The program works correctly when the user types a name, but crashes
+immediately when the input field is left empty (the user just presses Enter)
+
+Question: Explain why the program crashes on an empty string input and describe the check
+your pointer-based solution must perform before dereferencing the pointer. How does traversing
+a string using a pointer differ from traversing it using array index notation, and which approach
+makes the empty-input bug easier to catch?
+
+Answer:
+
+The program crashes because when the user presses Enter, the string is empty and contains only '\0'. The pointer should check for '\0' before accessing the character.
+
+if (*ptr != '\0')
+Pointer: uses *ptr and ptr++ to move through the string.
+Array: uses str[i] to access each character.
+
+Array notation is easier to catch the empty-input problem because we can simply check str[0] == '\0'
+
+
+
+

@@ -1,0 +1,172 @@
+1.The exact prompt(s) you gave the AI tool
+
+Write a simple beginner-friendly C program that accepts exactly 10 integers from the user using a loop and stores them in an array. Find and display the maximum value, minimum value, and arithmetic mean with 2 decimal places. Sort the array in ascending order using any sorting method and display the sorted array. Finally, print whether the mean is closer to the minimum, closer to the maximum, or exactly midway between them. Keep the code simple and suitable for a beginner.
+
+2.The AI's original code and your corrected version (submit both as separate .c files).
+
+AI's original code:
+#include <stdio.h>
+
+int main()
+{
+    int arr[10];
+    int max, min;
+    int sum = 0;
+    float mean;
+
+    // Input 10 integers
+    printf("Enter 10 integers:\n");
+
+    for (int i = 0; i < 10; i++)
+    {
+        scanf("%d", &arr[i]);
+        sum = sum + arr[i];
+    }
+
+    // Find maximum and minimum
+    max = arr[0];
+    min = arr[0];
+
+    for (int i = 1; i < 10; i++)
+    {
+        if (arr[i] > max)
+            max = arr[i];
+
+        if (arr[i] < min)
+            min = arr[i];
+    }
+
+    // Calculate mean
+    mean = sum / 10.0;
+
+    printf("\nMaximum: %d\n", max);
+    printf("Minimum: %d\n", min);
+    printf("Mean: %.2f\n", mean);
+
+    // Sort array in ascending order
+    for (int i = 0; i < 9; i++)
+    {
+        for (int j = 0; j < 9 - i; j++)
+        {
+            if (arr[j] > arr[j + 1])
+            {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("Sorted array: ");
+
+    for (int i = 0; i < 10; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    printf("\n");
+
+    // Compare mean with midpoint
+    float midpoint = (min + max) / 2.0;
+
+    if (mean < midpoint)
+        printf("Mean is closer to the minimum.\n");
+    else if (mean > midpoint)
+        printf("Mean is closer to the maximum.\n");
+    else
+        printf("Mean is exactly midway between the minimum and maximum.\n");
+
+    return 0;
+}
+
+correct code:
+#include <stdio.h>
+
+int main()
+{
+    int arr[10];
+    int max, min;
+    int sum = 0;
+    float mean;
+
+    printf("Enter 10 integers:\n");
+
+    for (int i = 0; i < 10; i++)
+    {
+        scanf("%d", &arr[i]);
+        sum = sum + arr[i];
+    }
+
+    max = arr[0];
+    min = arr[0];
+
+    for (int i = 1; i < 10; i++)
+    {
+        if (arr[i] > max)
+            max = arr[i];
+
+        if (arr[i] < min)
+            min = arr[i];
+    }
+
+    mean = sum / 10.0;
+
+    printf("\nMaximum: %d\n", max);
+    printf("Minimum: %d\n", min);
+    printf("Mean: %.2f\n", mean);
+
+    // Sorting
+    for (int i = 0; i < 9; i++)
+    {
+        for (int j = 0; j < 9 - i; j++)
+        {
+            if (arr[j] > arr[j + 1])
+            {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("Sorted array: ");
+
+    for (int i = 0; i < 10; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    printf("\n");
+
+    // Check mean position
+    if (min == max)
+    {
+        printf("All values are identical, so the mean equals both minimum and maximum.\n");
+    }
+    else
+    {
+        float midpoint = (min + max) / 2.0;
+
+        if (mean < midpoint)
+        {
+            printf("Mean is closer to the minimum.\n");
+        }
+        else if (mean > midpoint)
+        {
+            printf("Mean is closer to the maximum.\n");
+        }
+        else
+        {
+            printf("Mean is exactly midway between the minimum and maximum.\n");
+        }
+    }
+
+    return 0;
+}
+
+3.A 3–4 line note explaining what you changed and why the AI's original version needed the correction.
+
+First,I tested code with all identical value,positive and negative values and where mean was exactly midway betwwn the minimum and maximum.When the all values are identical,the minimum and maximum were the same.I added a condition to handle this case and display a message.
+
+
+

@@ -1,0 +1,149 @@
+Mini Project: Student Productivity Tracker
+
+Objective:
+Build a console-based Student Productivity Tracker that logs daily study hours across subjects for a full week, combining arrays, structures, functions, and file handling from Module 3 into a single working program.
+
+#include <stdio.h>
+
+struct StudyLog
+{
+    char subject[40];
+    float hours[7];
+};
+
+//calculate today's hours
+void logToday(struct StudyLog s[], int subjects, int day)
+{
+    printf("\nEnter study hours for Day %d:\n", day + 1);
+
+    for (int i = 0; i < subjects; i++)
+    {
+        printf("%s: ", s[i].subject);
+        scanf("%f", &s[i].hours[day]);
+    }
+
+    printf("Today's study hours saved!\n");
+}
+
+//  display weekly report
+void weeklyReport(struct StudyLog s[], int subjects)
+{
+    printf("\n========== WEEKLY REPORT ==========\n");
+
+    for (int i = 0; i < subjects; i++)
+    {
+        float total = 0;
+
+        for (int j = 0; j < 7; j++)
+        {
+            total = total + s[i].hours[j];
+        }
+
+        printf("\nSubject: %s\n", s[i].subject);
+        printf("Weekly Total: %.2f hours\n", total);
+        printf("Daily Average: %.2f hours\n", total / 7);
+    }
+}
+
+// display progress chart
+void progressChart(struct StudyLog s[], int subjects)
+{
+    printf("\n========== PROGRESS CHART ==========\n");
+
+    for (int i = 0; i < subjects; i++)
+    {
+        printf("\n%s\n", s[i].subject);
+
+        for (int j = 0; j < 7; j++)
+        {
+            printf("Day %d: ", j + 1);
+
+            int count = (int)s[i].hours[j];
+
+            for (int k = 0; k < count; k++)
+            {
+                printf(".");
+            }
+
+            printf(" %.2f hours\n", s[i].hours[j]);
+        }
+    }
+}
+
+//save data to file
+void saveToFile(struct StudyLog s[], int subjects)
+{
+    FILE *file;
+
+    file = fopen("productivity_log.txt", "w");
+
+
+    for (int i = 0; i < subjects; i++)
+    {
+        fprintf(file, "%s", s[i].subject);
+
+        for (int j = 0; j < 7; j++)
+        {
+            fprintf(file, ",%.2f", s[i].hours[j]);
+        }
+
+        fprintf(file, "\n");
+    }
+
+    fclose(file);
+
+    printf("\nData saved successfully to productivity_log.txt\n");
+}
+
+int main()
+{
+    struct StudyLog s[3] =
+    {
+        {"C Programming", {0, 0, 0, 0, 0, 0, 0}},
+        {"Python", {0, 0, 0, 0, 0, 0, 0}},
+        {"Mathematics", {0, 0, 0, 0, 0, 0, 0}}
+    };
+
+    int choice;
+    int day = 0;
+
+    do
+    {
+        printf("\n========== STUDENT PRODUCTIVITY TRACKER ==========\n");
+        printf("1. Log Today's Study Hours\n");
+        printf("2. View Weekly Report\n");
+        printf("3. Save & Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        if (choice == 1)
+        {
+            if (day < 7)
+            {
+                logToday(s, 3, day);
+                day++;
+            }
+            else
+            {
+                printf("All 7 days have already been logged!\n");
+            }
+        }
+        else if (choice == 2)
+        {
+            weeklyReport(s, 3);
+            progressChart(s, 3);
+        }
+        else if (choice == 3)
+        {
+            saveToFile(s, 3);
+            printf("Exiting program...\n");
+        }
+        else
+        {
+            printf("Invalid choice! Please try again.\n");
+        }
+
+    } while (choice != 3);
+
+    return 0;
+}
